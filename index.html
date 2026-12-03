@@ -98,6 +98,38 @@ nav{max-width:96vw;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .tbl td:first-child{color:var(--mut);width:64px}
 .tbl td:last-child{font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--mut)}
 .crewnote{text-align:center;color:var(--mut);margin-top:30px;font-family:Fraunces,serif;font-style:italic;font-size:1.1rem}
+.book{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:var(--glass);box-shadow:0 30px 80px rgba(0,0,0,.45);min-height:520px}
+.scene{position:relative;container-type:inline-size;overflow:hidden;transition:background .8s;min-height:340px}
+.scene .gnd{position:absolute;left:0;right:0;bottom:0;height:20%;transition:background .8s}
+.scene .gnd:before{content:"";position:absolute;left:0;right:0;top:-10px;height:20px;background:inherit;opacity:.6;filter:blur(6px)}
+.el{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1cqw);line-height:1;user-select:none;animation:pop .7s both;animation-delay:var(--d,0s)}
+.el i{display:block;font-style:normal}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-30%) scale(.6)}}
+.fl i{animation:fl 4s ease-in-out infinite}
+.sp i{animation:spin 5s linear infinite}
+.wg i{animation:wg 1.4s ease-in-out infinite}
+.sh i{animation:sh .25s linear infinite}
+.tw i{animation:tw 2.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wg{50%{transform:rotate(-9deg) translateY(-4%)}}
+@keyframes sh{25%{transform:translateX(-2%)}75%{transform:translateX(2%)}}
+@keyframes tw{50%{opacity:.25;transform:scale(.7)}}
+.pgtxt{padding:34px 34px 26px;display:flex;flex-direction:column}
+.pgtxt .ch{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.pgtxt h3{font-size:clamp(1.7rem,3.4vw,2.3rem);margin:10px 0 16px}
+.pgtxt p{font-size:1.06rem;color:#d3e3ec;line-height:1.8;flex:1}
+.pgtxt p:first-letter{font:900 3.4rem/.8 Fraunces,serif;float:left;margin:6px 10px 0 0;color:var(--coral)}
+.sw{animation:swp .6s both}
+@keyframes swp{from{opacity:0;transform:translateY(14px)}}
+.bk{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.bk button{border:1px solid var(--line);background:var(--glass);color:#fff;border-radius:999px;padding:9px 18px;font:600 .85rem Inter,sans-serif;cursor:pointer;transition:.2s}
+.bk button:hover:not(:disabled){border-color:var(--teal);box-shadow:0 0 18px rgba(94,234,212,.25)}
+.bk button:disabled{opacity:.3;cursor:default}
+.bk .nx{background:var(--coral);border-color:var(--coral)}
+.dots{display:flex;gap:7px;margin:0 auto 0 6px}
+.dots b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:.3s}
+.dots b.on{background:var(--coral);width:26px;border-radius:6px}
+@media(max-width:820px){.book{grid-template-columns:1fr}.scene{min-height:0;aspect-ratio:4/3}.pgtxt{padding:26px 22px}}
 /* shortlist */
 .short{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
 .sc{border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:26px 20px;text-align:center;transition:.3s}
@@ -137,7 +169,7 @@ footer b{font-family:Fraunces,serif;color:var(--gold);font-size:1.1rem}
 </head>
 <body>
 <div class="bub" id="bub"></div>
-<nav><a href="#home">Home</a><a href="#story">Story</a><a href="#tools">Tools</a><a href="#print">Print</a><a href="#house">House</a><a href="#play">Play</a><a href="#faq">FAQ</a><a href="#team">Team</a></nav>
+<nav><a href="#home">Home</a><a href="#legend">Legend</a><a href="#story">Story</a><a href="#tools">Tools</a><a href="#print">Print</a><a href="#house">House</a><a href="#play">Play</a><a href="#faq">FAQ</a><a href="#team">Team</a></nav>
 <main>
 
 <section id="home" class="hero">
@@ -155,6 +187,19 @@ footer b{font-family:Fraunces,serif;color:var(--gold);font-size:1.1rem}
       <span class="chip a">🦀 3D printed</span><span class="chip b">🌊 NITK Beach Edition</span><span class="chip c">✏️ Pen holder</span>
     </div>
     <div class="say"><em>Jimmy</em><span id="say">Drag to spin me. Tap me for a fact.</span></div>
+  </div>
+</section>
+
+<section id="legend">
+  <div class="eyebrow rv">A tale from the shore</div>
+  <h2 class="rv">The Legend of Jimmy</h2>
+  <p class="rv" style="color:var(--mut);max-width:38em;margin-bottom:28px">How a very small crab on NITK Beach became a desk buddy. A made-up story, based on a true project.</p>
+  <div class="book rv" id="book">
+    <div class="scene" id="scene"></div>
+    <div class="pgtxt">
+      <div class="ch" id="bch"></div><h3 id="bt"></h3><p id="bp"></p>
+      <div class="bk"><button id="bprev">◀ Back</button><div class="dots" id="bdots"></div><button id="bvoice" title="Read this page aloud">🔊 Read aloud</button><button class="nx" id="bnext">Next ▶</button></div>
+    </div>
   </div>
 </section>
 
@@ -464,6 +509,47 @@ qa.forEach(x=>{const d=document.createElement("div");d.className="fq";d.innerHTM
 const crew=[["Heman Sridhar","261EE123"],["Abhinand S","261EE203"],["Allan","261EE167"],["Anusha Nitesh Wakhare","261EE210"],["Aryan Raj","261EE110"],["Daiwik Jayarama Suvarna","261EE217"],["Danica Tara Vincent","261EE117"],["Modiya Heet Vijaybhai","261EE133"],["Nitin","261EE137"],["Sreenivas B J","261EE157"],["Trijal M","261EE161"]];
 const cr=document.getElementById("crew");
 crew.forEach((m,i)=>{const r=document.createElement("tr");r.innerHTML="<td>"+(i+1)+"</td><td>"+m[0]+"</td><td>"+m[1]+"</td>";cr.appendChild(r)});
+/* ---------- storybook ---------- */
+const pages=[
+{t:"A Very Small Crab",p:"Long before he had a name, a thumb-sized red crab lived among the rocks of NITK Beach in Surathkal. Every evening the sea breathed in and out, the old lighthouse blinked its slow golden eye, and the crab scuttled sideways along the shore. A passing seagull, who only knew one crab name, called him Jimmy. It stuck.",
+ bg:"linear-gradient(#25406b,#f59e5b 78%)",g:"linear-gradient(#e3c48f,#caa66f)",
+ e:[["☀️",16,24,11,"fl"],["☁️",58,16,12,"fl"],["🗼",80,46,22,""],["🌊",30,84,16,"fl"],["🌊",72,86,16,"fl"],["🐚",12,90,6,""],["🦀",46,80,13,"wg"]]},
+{t:"The Sunset Students",p:"As the sun sank, students poured down from the college on the hill, laughing, arguing about exams, drawing plans in the sand. They always left something behind: a pencil, a pen, once a pair of spectacles. Jimmy noticed. He raised both claws higher than any crab should and kept every lost thing safe until morning.",
+ bg:"linear-gradient(#7c3aed,#fb7185 55%,#fdba74)",g:"linear-gradient(#e8c995,#d3ab72)",
+ e:[["🧑‍🎓",16,66,15,""],["👩‍🎓",84,66,15,""],["✏️",36,42,8,"fl"],["🖊️",62,36,8,"fl"],["👓",50,24,9,"fl"],["🦀",50,76,22,"wg"],["🌅",50,52,0,""]]},
+{t:"Visitors from Far Away",p:"One breezy night, two strangers washed up: Laika the Space Dog, fresh from orbit, and a Disco Axolotl with a sparkling ball. “Jimmy,” they said, “be our mascot!” Jimmy looked at the stars, then the waves, then his rocks. “Thanks,” he said politely, “but I'm a beach crab.” Laika saluted. The Axolotl did a spin. Both moonwalked into the surf.",
+ bg:"linear-gradient(#020817,#0b2a4a 70%,#0f4c6b)",g:"linear-gradient(#1b2a38,#101b26)",
+ e:[["🌙",82,18,12,"fl"],["⭐",14,16,5,"tw"],["✨",40,12,6,"tw"],["⭐",62,28,4,"tw"],["🐕‍🚀",20,60,20,"fl"],["🪩",80,58,17,"sp"],["🦀",50,78,15,"wg"]]},
+{t:"The Lab by the Lighthouse Light",p:"Up the hill in Lab S11, a team of students was hunting for a mascot. They had a pile of ideas and one problem: nothing felt like NITK. Then someone remembered a small red crab holding a pen aloft on the beach. “That's him.” With generative AI and MakerLab they shaped him in 3D, nudging his legs, widening his base and spacing his claws. Size: 10 × 8 × 8 cm.",
+ bg:"linear-gradient(#0b3a52,#0e7490)",g:"linear-gradient(#0a2c3d,#071f2d)",
+ e:[["💡",18,22,10,"tw"],["💻",30,58,18,""],["🧊",70,52,15,"fl"],["📐",84,24,9,"fl"],["🦀",52,44,20,"wg"],["🗼",14,66,10,""]]},
+{t:"Layer by Layer",p:"The printer hummed all night. Layer by layer, a red crab rose from the plate. Then came a brush, black paint, white paint, two tiny dots of light, and Jimmy blinked for the very first time. Was that really him? He couldn't say. He's a desk crab now. But he certainly looked pleased.",
+ bg:"linear-gradient(#10222f,#1e4a63)",g:"linear-gradient(#0c1a25,#07121a)",
+ e:[["🖨️",30,52,26,"sh"],["🦀",68,52,23,"wg"],["🖌️",84,22,9,"fl"],["🎨",16,22,10,"fl"],["✨",58,22,7,"tw"]]},
+{t:"Home, Sweet Beach House",p:"The students built him a house of glossy cardstock, with a doorway to peek through, palm trees, waves, and the Surathkal lighthouse painted on the wall. On top, a sandcastle ring gave him the best view in the lab. Now Jimmy sits on desks with claws raised, holding pens, pencils and spectacles, just like on the shore. And when the evening wind slips through a window, you can almost hear the sea say, “Well done, Jimmy.”",
+ bg:"linear-gradient(#264a78,#fb923c 80%)",g:"linear-gradient(#e3c48f,#caa66f)",
+ e:[["🌴",14,56,22,"fl"],["🗼",86,50,20,""],["🏠",50,66,30,""],["🦀",50,36,16,"wg"],["✏️",38,20,7,"fl"],["👓",64,20,8,"fl"],["🌊",30,90,14,"fl"],["🌊",72,91,14,"fl"],["✨",24,18,6,"tw"]]}
+];
+let pg=0;const sceneEl=document.getElementById("scene"),dotsEl=document.getElementById("bdots");
+pages.forEach((_,i)=>{const b=document.createElement("b");b.onclick=()=>go(i);dotsEl.appendChild(b)});
+function go(i){
+ pg=Math.max(0,Math.min(pages.length-1,i));const c=pages[pg];
+ sceneEl.style.background=c.bg;
+ sceneEl.innerHTML='<div class="gnd" style="background:'+c.g+'"></div>'+c.e.filter(x=>x[3]).map((x,k)=>'<div class="el '+x[4]+'" style="left:'+x[1]+'%;top:'+x[2]+'%;--s:'+x[3]+';--d:'+k*.08+'s"><i>'+x[0]+'</i></div>').join("");
+ document.getElementById("bch").textContent="Chapter "+(pg+1)+" of "+pages.length;
+ const t=document.getElementById("bt"),p=document.getElementById("bp");t.textContent=c.t;p.textContent=c.p;
+ [t,p].forEach(e=>{e.classList.remove("sw");void e.offsetWidth;e.classList.add("sw")});
+ [...dotsEl.children].forEach((d,j)=>d.classList.toggle("on",j===pg));
+ document.getElementById("bprev").disabled=pg==0;
+ const nx=document.getElementById("bnext");nx.textContent=pg==pages.length-1?"Read again ↺":"Next ▶";
+ if("speechSynthesis"in window){speechSynthesis.cancel();vb.textContent="🔊 Read aloud"}
+}
+const vb=document.getElementById("bvoice");
+document.getElementById("bprev").onclick=()=>go(pg-1);
+document.getElementById("bnext").onclick=()=>go(pg==pages.length-1?0:pg+1);
+if("speechSynthesis"in window){vb.onclick=()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();vb.textContent="🔊 Read aloud";return}
+ const u=new SpeechSynthesisUtterance(pages[pg].t+". "+pages[pg].p);u.rate=.95;u.onend=()=>vb.textContent="🔊 Read aloud";speechSynthesis.speak(u);vb.textContent="⏹ Stop"}}else vb.style.display="none";
+go(0);
 watch();
 </script>
 </body>
